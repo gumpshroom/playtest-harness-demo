@@ -1,0 +1,1 @@
+{"events":[{"player":1,"target":"CoinPad/CollectPrompt","type":"action","verb":"interact"},{"from":2,"player":1,"to":8,"type":"coins"}],"players":[{"coins":8,"collected":5,"name":"SimBot","pings":0,"pos":{"x":20,"z":0},"upgrades":1,"userId":9001}],"step":8,"t":1700000008}

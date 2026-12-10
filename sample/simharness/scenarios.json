@@ -1,0 +1,1 @@
+{"parity":{"actions":"actions_parity.json","direct":"direct.lua","fields":"parity_fields.json","seed":1210,"steps":12},"scenarios":[{"actions":"actions_scenario_a.json","assert":"assert_scenario_a.py","name":"A","out":"a","players":[],"seed":1210,"steps":30}],"suite":null}

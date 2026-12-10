@@ -1,0 +1,1 @@
+{"events":[{"player":1,"type":"action","verb":"move"},{"player":1,"target":"UpgradePad/BuyPrompt","type":"action","verb":"interact"},{"from":26,"player":1,"to":8,"type":"coins"},{"from":1,"player":1,"to":2,"type":"upgrades"}],"players":[{"coins":8,"collected":8,"name":"SimBot","pings":0,"pos":{"x":-20,"z":0},"upgrades":2,"userId":9001}],"step":12,"t":1700000012}

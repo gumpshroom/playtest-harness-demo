@@ -1,0 +1,23 @@
+== Parity (sim vs direct + determinism) ==
++ lua5.1 <package>/sample/simharness/direct.lua --root <package>/sample --out <out>/battery/parity/direct --seed 1210 --steps 12
+DIRECT OK steps=12
++ lua5.1 <package>/sim.lua --root <package>/sample --out <out>/battery/parity/sim --seed 1210 --steps 12 --actions <package>/sample/simharness/actions_parity.json
+SIM OK steps=12 seed=1210 out=<out>/battery/parity/sim
++ python3 <package>/compare_parity.py <out>/battery/parity/sim <out>/battery/parity/direct 12 <package>/sample/simharness/parity_fields.json
+PARITY OK  coins: sim=8 direct=8
+PARITY OK  collected: sim=4 direct=4
+PARITY OK  upgrades: sim=1 direct=1
+PARITY OK  pings: sim=1 direct=1
+PARITY VERDICT: IDENTICAL
++ lua5.1 <package>/sim.lua --root <package>/sample --out <out>/battery/parity/sim2 --seed 1210 --steps 12 --actions <package>/sample/simharness/actions_parity.json
+SIM OK steps=12 seed=1210 out=<out>/battery/parity/sim2
+DETERMINISM PARITY-RUN OK (two runs byte-identical)
+== Scenario A ==
++ lua5.1 <package>/sim.lua --root <package>/sample --out <out>/battery/a1 --seed 1210 --steps 30 --actions <package>/sample/simharness/actions_scenario_a.json
+SIM OK steps=30 seed=1210 out=<out>/battery/a1
++ lua5.1 <package>/sim.lua --root <package>/sample --out <out>/battery/a2 --seed 1210 --steps 30 --actions <package>/sample/simharness/actions_scenario_a.json
+SIM OK steps=30 seed=1210 out=<out>/battery/a2
+DETERMINISM A OK (two runs byte-identical)
++ python3 <package>/sample/simharness/assert_scenario_a.py <out>/battery/a1
+SCENARIO A ASSERTIONS ALL OK (30 steps)
+ALL SCENARIOS OK

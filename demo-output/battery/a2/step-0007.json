@@ -1,0 +1,1 @@
+{"events":[{"player":1,"type":"action","verb":"move"},{"from":1,"player":1,"to":2,"type":"coins"}],"players":[{"coins":2,"collected":4,"name":"SimBot","pings":0,"pos":{"x":20,"z":0},"upgrades":1,"userId":9001}],"step":7,"t":1700000007}

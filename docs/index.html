@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest Harness — deterministic playtest simulator for Roblox games</title>
+<meta name="description" content="Runs your shipped Roblox game code headless under a seeded clock: JSON actions in, full state JSON and rendered frames out, with a parity gate. Per-studio one-time license, $79.">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1d21; background: #f7f8fa; line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  .sub { font-size: 1.1rem; color: #444; margin: 0 0 24px; }
+  .card { background: #fff; border: 1px solid #dde1e6; border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+  .price { font-size: 1.6rem; font-weight: 700; }
+  a.buy { display: inline-block; background: #635bff; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 8px; margin-top: 10px; }
+  a.buy:hover { background: #4f48c8; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  pre { background: #101418; color: #d6e2ee; border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+  img.frame { max-width: 100%; border: 1px solid #dde1e6; border-radius: 8px; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  .fine { color: #666; font-size: 0.9rem; }
+  .verdict { color: #0a7d33; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Playtest Harness</h1>
+  <p class="sub">A deterministic, agent-readable playtest simulator for Roblox games — built for AI agents and CI, readable by humans.</p>
+
+  <div class="card">
+    <div class="price">$79 — one-time, per studio</div>
+    <p>All members of one development studio, all its games. 12 months of updates included. No subscription, no per-seat, no royalties.</p>
+    <a class="buy" href="https://buy.stripe.com/6oU3cv1eR8cp4OD9Kb1wY00">Buy a license</a>
+    <p class="fine">Secure checkout by Stripe. Your license key is your Stripe receipt ID; the package download is delivered at an unguessable URL presented after payment.</p>
+  </div>
+
+  <h2>What it does</h2>
+  <p>The harness runs <strong>your game's own shipped code</strong> headless — never a reimplementation — under a seeded virtual clock. You drive it with JSON actions (<code>move</code>, <code>hold_begin</code>, <code>interact</code>, <code>touch</code>, <code>remote</code>, <code>wait</code>, per-player addressing for multi-bot scenarios) applied through the game's real input surface: ProximityPrompt signals, Touched/TouchEnded, RemoteEvent handlers. Every 1-second step emits the full game state as JSON; a pure-stdlib renderer draws top-down frames from the same state. An interactive mode lets an agent play step-by-step — act, read the state, decide, act — and the session replays byte-for-byte.</p>
+  <p>Onboarding a game is configuration only: a simconfig, an extraction module, a parity twin, and scenario files. A starter engine shim and a coverage checklist (what is modelled, what is deliberately not) ship in the package. Dependencies: stock Lua 5.1 and Python 3 standard library. Nothing else.</p>
+
+  <h2>The proof: parity + determinism</h2>
+  <p>Every onboarded game carries a <em>parity gate</em>: the same scenario is driven twice — once through the simulator's input surface, once through direct bindings reading state directly — and the canonical fields must agree exactly. Determinism is gated too: every run executes twice and the step files must be byte-identical.</p>
+  <pre>$ sh sample/simharness/run_scenarios.sh
+PARITY VERDICT: IDENTICAL (coins 8, collected 4, upgrades 1, pings 1)
+DETERMINISM OK — two runs byte-identical
+SCENARIO A ASSERTIONS: ALL OK (30 steps)
+ALL SCENARIOS OK</pre>
+  <p>That is the bundled sample (Coin Collector, in the public demo repo) passing its gate. The same harness, in production on the publisher's own multi-game factory, runs a 281-assertion hermetic suite and multi-player scenario batteries — and its parity discipline has caught real defects in shipped game code, including mechanics that existed but were never wired to any input. <span class="verdict">A playtest that cannot lie to you is the product.</span></p>
+  <img class="frame" alt="Rendered frame: the sample game's parity run, final step" src="data:image/png;base64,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IEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQJGQBAEgSsgAAJAlZAACShCwAAElCFgCAJCELAECSkAUAIEnIAgCQ9D8epZbi2zdi+QAAAABJRU5ErkJggg==">
+  <p class="fine">The sample's final parity frame, rendered by the harness from its own state files (neutral built-in style).</p>
+
+  <h2>The sample</h2>
+  <p>The public demo repository carries Coin Collector — a complete tiny game (collect pad, upgrade pad, one RemoteEvent, income tick) with its full harness configuration and a recorded, verified battery run. It shows the whole method before you pay anything:</p>
+  <p><strong>Demo repository:</strong> github.com/gumpshroom/playtest-harness-demo <span class="fine">(the core ships with the license; the demo repo carries the sample, its configuration, and the recorded run — the boundary is stated in its README)</span></p>
+
+  <h2>License terms, in short</h2>
+  <ul>
+    <li><strong>Per studio:</strong> one Roblox development team/group — every member, every game that studio ships, commercial use included.</li>
+    <li><strong>One-time $79.</strong> Updates for 12 months included; the licensed version remains licensed forever after.</li>
+    <li><strong>Your work is yours:</strong> your game code, configurations, and all harness outputs (state files, frames, reports) are unrestricted.</li>
+    <li><strong>The package is not redistributable:</strong> no resale, sublicensing, or publishing of the core, in whole or in part.</li>
+    <li><strong>Support:</strong> best-effort via the demo repo's issue tracker; no SLA. Defects in the current version are fixed in the update feed.</li>
+    <li>Sold as-is, as a testing aid: the harness models an engine surface (the checklist says exactly which), it does not guarantee in-client behaviour.</li>
+  </ul>
+  <p class="fine">Full terms ship in the package as LICENSE.md (v1.0). Publisher: Gomulonimbus. Questions: open an issue on the demo repository.</p>
+
+  <div class="card">
+    <div class="price">$79 — per studio, once</div>
+    <a class="buy" href="https://buy.stripe.com/6oU3cv1eR8cp4OD9Kb1wY00">Buy a license</a>
+  </div>
+</main>
+</body>
+</html>
